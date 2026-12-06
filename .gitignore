@@ -1,7 +1,7 @@
 .venv*/
-.cache/
-data/
-checkpoints/
+/.cache/
+/data/
+/checkpoints/
 __pycache__/
 *.pyc
 .pytest_cache/

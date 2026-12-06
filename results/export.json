@@ -1,0 +1,38 @@
+{
+ "parameters": 4780771,
+ "validation_accuracy": 0.9284725804734648,
+ "validation_everyday_accuracy": 0.8273300000000001,
+ "fp32_megabytes": 22.01,
+ "int8_megabytes": 7.69,
+ "fp32_max_probability_difference": 1.1920928955078125e-06,
+ "fp32_same_choice": 1.0,
+ "int8_same_choice": 0.9983704714264059,
+ "fusion_weight": 1.0,
+ "fusion_validation": {
+  "0.0": {
+   "wikipedia": 0.937094756000455,
+   "everyday": 0.8267716535433071
+  },
+  "0.25": {
+   "wikipedia": 0.9452470329503659,
+   "everyday": 0.8408323959505062
+  },
+  "0.5": {
+   "wikipedia": 0.9494558829105525,
+   "everyday": 0.8464566929133859
+  },
+  "0.75": {
+   "wikipedia": 0.9510105031661169,
+   "everyday": 0.8489876265466817
+  },
+  "1.0": {
+   "wikipedia": 0.9505554923596102,
+   "everyday": 0.8523622047244095
+  },
+  "1.5": {
+   "wikipedia": 0.9504038220907747,
+   "everyday": 0.8506749156355455
+  }
+ },
+ "bigram_megabytes": 4.44
+}

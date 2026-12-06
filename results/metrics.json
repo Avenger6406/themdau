@@ -1,0 +1,1388 @@
+{
+ "test-news": {
+  "Most frequent form": {
+   "word_accuracy": 0.6545510425260025,
+   "ambiguous_accuracy": 0.6295405424248762,
+   "sentence_accuracy": 0.014745711706289497,
+   "words": 61821,
+   "ambiguous_words": 57372,
+   "flagged_share": 0.0,
+   "errors_flagged": 0.0,
+   "confident_accuracy": 0.6295502092050209,
+   "words_per_second": 17647.853482947223,
+   "top_errors": [
+    [
+     "tôi",
+     "tới",
+     427
+    ],
+    [
+     "con",
+     "còn",
+     302
+    ],
+    [
+     "bà",
+     "ba",
+     292
+    ],
+    [
+     "nhưng",
+     "những",
+     239
+    ],
+    [
+     "nói",
+     "nội",
+     200
+    ],
+    [
+     "biết",
+     "biệt",
+     196
+    ],
+    [
+     "sau",
+     "sáu",
+     195
+    ],
+    [
+     "mình",
+     "minh",
+     188
+    ],
+    [
+     "đồng",
+     "động",
+     186
+    ],
+    [
+     "cô",
+     "có",
+     165
+    ],
+    [
+     "thư",
+     "thứ",
+     141
+    ],
+    [
+     "vì",
+     "vị",
+     130
+    ]
+   ]
+  },
+  "Bigram + Viterbi": {
+   "word_accuracy": 0.875899775157309,
+   "ambiguous_accuracy": 0.8680541030467824,
+   "sentence_accuracy": 0.22058380981041228,
+   "words": 61821,
+   "ambiguous_words": 57372,
+   "flagged_share": 0.0,
+   "errors_flagged": 0.0,
+   "confident_accuracy": 0.8681136680613668,
+   "words_per_second": 18213.444080460686,
+   "top_errors": [
+    [
+     "bà",
+     "ba",
+     92
+    ],
+    [
+     "nhưng",
+     "những",
+     64
+    ],
+    [
+     "chị",
+     "chỉ",
+     53
+    ],
+    [
+     "tôi",
+     "tới",
+     53
+    ],
+    [
+     "chương",
+     "chưởng",
+     51
+    ],
+    [
+     "con",
+     "còn",
+     48
+    ],
+    [
+     "hải",
+     "hai",
+     46
+    ],
+    [
+     "thanh",
+     "thành",
+     43
+    ],
+    [
+     "nay",
+     "này",
+     36
+    ],
+    [
+     "cô",
+     "có",
+     35
+    ],
+    [
+     "mình",
+     "minh",
+     35
+    ],
+    [
+     "nhu",
+     "như",
+     33
+    ]
+   ]
+  },
+  "BiLSTM, PyTorch": {
+   "word_accuracy": 0.8611960337102279,
+   "ambiguous_accuracy": 0.8522101373492296,
+   "sentence_accuracy": 0.16671682214866085,
+   "words": 61821,
+   "ambiguous_words": 57372,
+   "flagged_share": 0.24858866728134452,
+   "errors_flagged": 0.7661111758536301,
+   "confident_accuracy": 0.9547532863402552,
+   "words_per_second": 5564.636810332443,
+   "top_errors": [
+    [
+     "bà",
+     "ba",
+     86
+    ],
+    [
+     "chị",
+     "chỉ",
+     65
+    ],
+    [
+     "nhưng",
+     "những",
+     60
+    ],
+    [
+     "hải",
+     "hai",
+     50
+    ],
+    [
+     "cô",
+     "có",
+     48
+    ],
+    [
+     "thám",
+     "thảm",
+     43
+    ],
+    [
+     "lan",
+     "lần",
+     41
+    ],
+    [
+     "thọ",
+     "thơ",
+     40
+    ],
+    [
+     "con",
+     "còn",
+     39
+    ],
+    [
+     "nhu",
+     "như",
+     37
+    ],
+    [
+     "tùng",
+     "từng",
+     35
+    ],
+    [
+     "nay",
+     "này",
+     34
+    ]
+   ]
+  },
+  "BiLSTM, ONNX": {
+   "word_accuracy": 0.8611960337102279,
+   "ambiguous_accuracy": 0.8522101373492296,
+   "sentence_accuracy": 0.16671682214866085,
+   "words": 61821,
+   "ambiguous_words": 57372,
+   "flagged_share": 0.24858866728134452,
+   "errors_flagged": 0.7661111758536301,
+   "confident_accuracy": 0.9547532863402552,
+   "words_per_second": 11669.801699724312,
+   "top_errors": [
+    [
+     "bà",
+     "ba",
+     86
+    ],
+    [
+     "chị",
+     "chỉ",
+     65
+    ],
+    [
+     "nhưng",
+     "những",
+     60
+    ],
+    [
+     "hải",
+     "hai",
+     50
+    ],
+    [
+     "cô",
+     "có",
+     48
+    ],
+    [
+     "thám",
+     "thảm",
+     43
+    ],
+    [
+     "lan",
+     "lần",
+     41
+    ],
+    [
+     "thọ",
+     "thơ",
+     40
+    ],
+    [
+     "con",
+     "còn",
+     39
+    ],
+    [
+     "nhu",
+     "như",
+     37
+    ],
+    [
+     "tùng",
+     "từng",
+     35
+    ],
+    [
+     "nay",
+     "này",
+     34
+    ]
+   ]
+  },
+  "BiLSTM, ONNX int8": {
+   "word_accuracy": 0.8613254395755487,
+   "ambiguous_accuracy": 0.8523495781914523,
+   "sentence_accuracy": 0.16521215768883538,
+   "words": 61821,
+   "ambiguous_words": 57372,
+   "flagged_share": 0.24896070914414195,
+   "errors_flagged": 0.7660095649130992,
+   "confident_accuracy": 0.9547523171864948,
+   "words_per_second": 16295.41190658114,
+   "top_errors": [
+    [
+     "bà",
+     "ba",
+     85
+    ],
+    [
+     "chị",
+     "chỉ",
+     65
+    ],
+    [
+     "nhưng",
+     "những",
+     59
+    ],
+    [
+     "hải",
+     "hai",
+     50
+    ],
+    [
+     "cô",
+     "có",
+     47
+    ],
+    [
+     "thám",
+     "thảm",
+     43
+    ],
+    [
+     "con",
+     "còn",
+     40
+    ],
+    [
+     "thọ",
+     "thơ",
+     40
+    ],
+    [
+     "lan",
+     "lần",
+     40
+    ],
+    [
+     "nhu",
+     "như",
+     37
+    ],
+    [
+     "tùng",
+     "từng",
+     35
+    ],
+    [
+     "nay",
+     "này",
+     34
+    ]
+   ]
+  },
+  "BiLSTM int8 + bigram (shipped)": {
+   "word_accuracy": 0.8871419097070574,
+   "ambiguous_accuracy": 0.8801680262148783,
+   "sentence_accuracy": 0.23984351489617814,
+   "words": 61821,
+   "ambiguous_words": 57372,
+   "flagged_share": 0.09433687581889649,
+   "errors_flagged": 0.44302708900673643,
+   "confident_accuracy": 0.9266612327278373,
+   "words_per_second": 1226.423001550995,
+   "top_errors": [
+    [
+     "bà",
+     "ba",
+     84
+    ],
+    [
+     "chị",
+     "chỉ",
+     64
+    ],
+    [
+     "nhưng",
+     "những",
+     61
+    ],
+    [
+     "hải",
+     "hai",
+     51
+    ],
+    [
+     "lan",
+     "lần",
+     42
+    ],
+    [
+     "thanh",
+     "thành",
+     39
+    ],
+    [
+     "cô",
+     "có",
+     38
+    ],
+    [
+     "con",
+     "còn",
+     36
+    ],
+    [
+     "nhu",
+     "như",
+     36
+    ],
+    [
+     "tôi",
+     "tới",
+     35
+    ],
+    [
+     "nam",
+     "năm",
+     35
+    ],
+    [
+     "tùng",
+     "từng",
+     34
+    ]
+   ]
+  }
+ },
+ "test-everyday": {
+  "Most frequent form": {
+   "word_accuracy": 0.6036950299245382,
+   "ambiguous_accuracy": 0.5873231773667029,
+   "sentence_accuracy": 0.042,
+   "words": 3843,
+   "ambiguous_words": 3676,
+   "flagged_share": 0.0,
+   "errors_flagged": 0.0,
+   "confident_accuracy": 0.5873231773667029,
+   "words_per_second": 9683.741549594257,
+   "top_errors": [
+    [
+     "con",
+     "còn",
+     43
+    ],
+    [
+     "tôi",
+     "tới",
+     29
+    ],
+    [
+     "nói",
+     "nội",
+     26
+    ],
+    [
+     "cô",
+     "có",
+     22
+    ],
+    [
+     "trinh",
+     "trình",
+     21
+    ],
+    [
+     "thấy",
+     "thay",
+     20
+    ],
+    [
+     "bà",
+     "ba",
+     18
+    ],
+    [
+     "tao",
+     "tạo",
+     18
+    ],
+    [
+     "mình",
+     "minh",
+     17
+    ],
+    [
+     "biết",
+     "biệt",
+     16
+    ],
+    [
+     "mày",
+     "máy",
+     16
+    ],
+    [
+     "liền",
+     "liên",
+     15
+    ]
+   ]
+  },
+  "Bigram + Viterbi": {
+   "word_accuracy": 0.8332032266458496,
+   "ambiguous_accuracy": 0.8272578890097932,
+   "sentence_accuracy": 0.358,
+   "words": 3843,
+   "ambiguous_words": 3676,
+   "flagged_share": 0.0,
+   "errors_flagged": 0.0,
+   "confident_accuracy": 0.8272578890097932,
+   "words_per_second": 21354.81206957518,
+   "top_errors": [
+    [
+     "con",
+     "còn",
+     8
+    ],
+    [
+     "cô",
+     "có",
+     7
+    ],
+    [
+     "trinh",
+     "trình",
+     6
+    ],
+    [
+     "tao",
+     "tạo",
+     6
+    ],
+    [
+     "tôi",
+     "tới",
+     6
+    ],
+    [
+     "đó",
+     "do",
+     6
+    ],
+    [
+     "lắm",
+     "làm",
+     6
+    ],
+    [
+     "sợ",
+     "số",
+     5
+    ],
+    [
+     "còn",
+     "con",
+     5
+    ],
+    [
+     "trinh",
+     "trịnh",
+     4
+    ],
+    [
+     "cửa",
+     "của",
+     4
+    ],
+    [
+     "chứ",
+     "chủ",
+     4
+    ]
+   ]
+  },
+  "BiLSTM, PyTorch": {
+   "word_accuracy": 0.829560239396305,
+   "ambiguous_accuracy": 0.823449401523395,
+   "sentence_accuracy": 0.352,
+   "words": 3843,
+   "ambiguous_words": 3676,
+   "flagged_share": 0.3091334894613583,
+   "errors_flagged": 0.783206106870229,
+   "confident_accuracy": 0.9453376205787781,
+   "words_per_second": 3486.7779791942608,
+   "top_errors": [
+    [
+     "con",
+     "còn",
+     12
+    ],
+    [
+     "cô",
+     "có",
+     10
+    ],
+    [
+     "có",
+     "cô",
+     7
+    ],
+    [
+     "còn",
+     "con",
+     6
+    ],
+    [
+     "hồn",
+     "hơn",
+     6
+    ],
+    [
+     "lắm",
+     "làm",
+     6
+    ],
+    [
+     "chinh",
+     "chính",
+     4
+    ],
+    [
+     "cửa",
+     "của",
+     4
+    ],
+    [
+     "vừa",
+     "vua",
+     4
+    ],
+    [
+     "sợ",
+     "số",
+     4
+    ],
+    [
+     "đó",
+     "do",
+     4
+    ],
+    [
+     "quá",
+     "qua",
+     4
+    ]
+   ]
+  },
+  "BiLSTM, ONNX": {
+   "word_accuracy": 0.829560239396305,
+   "ambiguous_accuracy": 0.823449401523395,
+   "sentence_accuracy": 0.352,
+   "words": 3843,
+   "ambiguous_words": 3676,
+   "flagged_share": 0.3091334894613583,
+   "errors_flagged": 0.783206106870229,
+   "confident_accuracy": 0.9453376205787781,
+   "words_per_second": 10185.886005391665,
+   "top_errors": [
+    [
+     "con",
+     "còn",
+     12
+    ],
+    [
+     "cô",
+     "có",
+     10
+    ],
+    [
+     "có",
+     "cô",
+     7
+    ],
+    [
+     "còn",
+     "con",
+     6
+    ],
+    [
+     "hồn",
+     "hơn",
+     6
+    ],
+    [
+     "lắm",
+     "làm",
+     6
+    ],
+    [
+     "chinh",
+     "chính",
+     4
+    ],
+    [
+     "cửa",
+     "của",
+     4
+    ],
+    [
+     "vừa",
+     "vua",
+     4
+    ],
+    [
+     "sợ",
+     "số",
+     4
+    ],
+    [
+     "đó",
+     "do",
+     4
+    ],
+    [
+     "quá",
+     "qua",
+     4
+    ]
+   ]
+  },
+  "BiLSTM, ONNX int8": {
+   "word_accuracy": 0.8293000260213375,
+   "ambiguous_accuracy": 0.823177366702938,
+   "sentence_accuracy": 0.348,
+   "words": 3843,
+   "ambiguous_words": 3676,
+   "flagged_share": 0.30991412958626074,
+   "errors_flagged": 0.7820121951219512,
+   "confident_accuracy": 0.9448692152917505,
+   "words_per_second": 18660.220721287158,
+   "top_errors": [
+    [
+     "con",
+     "còn",
+     12
+    ],
+    [
+     "cô",
+     "có",
+     10
+    ],
+    [
+     "có",
+     "cô",
+     7
+    ],
+    [
+     "còn",
+     "con",
+     6
+    ],
+    [
+     "hồn",
+     "hơn",
+     6
+    ],
+    [
+     "lắm",
+     "làm",
+     6
+    ],
+    [
+     "chinh",
+     "chính",
+     5
+    ],
+    [
+     "cửa",
+     "của",
+     4
+    ],
+    [
+     "vừa",
+     "vua",
+     4
+    ],
+    [
+     "sợ",
+     "số",
+     4
+    ],
+    [
+     "đó",
+     "do",
+     4
+    ],
+    [
+     "quá",
+     "qua",
+     4
+    ]
+   ]
+  },
+  "BiLSTM int8 + bigram (shipped)": {
+   "word_accuracy": 0.8550611501431173,
+   "ambiguous_accuracy": 0.8501088139281828,
+   "sentence_accuracy": 0.388,
+   "words": 3843,
+   "ambiguous_words": 3676,
+   "flagged_share": 0.12334113973458236,
+   "errors_flagged": 0.4398563734290844,
+   "confident_accuracy": 0.9044347282948157,
+   "words_per_second": 1191.1291780487288,
+   "top_errors": [
+    [
+     "con",
+     "còn",
+     10
+    ],
+    [
+     "cô",
+     "có",
+     8
+    ],
+    [
+     "trinh",
+     "trình",
+     7
+    ],
+    [
+     "hồn",
+     "hơn",
+     5
+    ],
+    [
+     "có",
+     "cô",
+     5
+    ],
+    [
+     "đó",
+     "do",
+     5
+    ],
+    [
+     "lắm",
+     "làm",
+     5
+    ],
+    [
+     "cũng",
+     "cùng",
+     4
+    ],
+    [
+     "mày",
+     "máy",
+     4
+    ],
+    [
+     "tao",
+     "tạo",
+     4
+    ],
+    [
+     "vừa",
+     "vua",
+     4
+    ],
+    [
+     "sợ",
+     "số",
+     4
+    ]
+   ]
+  }
+ },
+ "test-wiki": {
+  "Most frequent form": {
+   "word_accuracy": 0.7679038024530522,
+   "ambiguous_accuracy": 0.7200141833148561,
+   "sentence_accuracy": 0.0975,
+   "words": 270194,
+   "ambiguous_words": 222797,
+   "flagged_share": 0.0,
+   "errors_flagged": 0.0,
+   "confident_accuracy": 0.7200141833148561,
+   "words_per_second": 26317.27093345969,
+   "top_errors": [
+    [
+     "nam",
+     "năm",
+     1096
+    ],
+    [
+     "sau",
+     "sáu",
+     887
+    ],
+    [
+     "thị",
+     "thì",
+     837
+    ],
+    [
+     "tỉnh",
+     "tính",
+     673
+    ],
+    [
+     "đồng",
+     "động",
+     513
+    ],
+    [
+     "đội",
+     "đối",
+     501
+    ],
+    [
+     "cùng",
+     "cũng",
+     456
+    ],
+    [
+     "cơ",
+     "có",
+     456
+    ],
+    [
+     "hải",
+     "hai",
+     420
+    ],
+    [
+     "quan",
+     "quân",
+     414
+    ],
+    [
+     "con",
+     "còn",
+     402
+    ],
+    [
+     "trấn",
+     "trận",
+     402
+    ]
+   ]
+  },
+  "Bigram + Viterbi": {
+   "word_accuracy": 0.9496065789765872,
+   "ambiguous_accuracy": 0.9403717285241723,
+   "sentence_accuracy": 0.4786,
+   "words": 270194,
+   "ambiguous_words": 222797,
+   "flagged_share": 0.0,
+   "errors_flagged": 0.0,
+   "confident_accuracy": 0.9403717285241723,
+   "words_per_second": 24067.019044582605,
+   "top_errors": [
+    [
+     "bà",
+     "ba",
+     145
+    ],
+    [
+     "sư",
+     "sự",
+     115
+    ],
+    [
+     "sau",
+     "sáu",
+     107
+    ],
+    [
+     "sáu",
+     "sau",
+     99
+    ],
+    [
+     "hải",
+     "hai",
+     84
+    ],
+    [
+     "thanh",
+     "thành",
+     76
+    ],
+    [
+     "quận",
+     "quân",
+     69
+    ],
+    [
+     "cổ",
+     "có",
+     63
+    ],
+    [
+     "nam",
+     "năm",
+     63
+    ],
+    [
+     "la",
+     "là",
+     61
+    ],
+    [
+     "phường",
+     "phương",
+     61
+    ],
+    [
+     "tự",
+     "từ",
+     60
+    ]
+   ]
+  },
+  "BiLSTM, PyTorch": {
+   "word_accuracy": 0.944765612855948,
+   "ambiguous_accuracy": 0.9345009133875232,
+   "sentence_accuracy": 0.4485,
+   "words": 270194,
+   "ambiguous_words": 222797,
+   "flagged_share": 0.10987660717854579,
+   "errors_flagged": 0.7594478692039668,
+   "confident_accuracy": 0.9831235209130594,
+   "words_per_second": 6964.49792132289,
+   "top_errors": [
+    [
+     "sáu",
+     "sau",
+     122
+    ],
+    [
+     "thanh",
+     "thành",
+     101
+    ],
+    [
+     "hải",
+     "hai",
+     90
+    ],
+    [
+     "bà",
+     "ba",
+     84
+    ],
+    [
+     "sư",
+     "sự",
+     83
+    ],
+    [
+     "chiếu",
+     "chiều",
+     70
+    ],
+    [
+     "cổ",
+     "có",
+     60
+    ],
+    [
+     "xắp",
+     "xấp",
+     60
+    ],
+    [
+     "cô",
+     "có",
+     57
+    ],
+    [
+     "nhưng",
+     "những",
+     53
+    ],
+    [
+     "la",
+     "là",
+     52
+    ],
+    [
+     "tự",
+     "từ",
+     51
+    ]
+   ]
+  },
+  "BiLSTM, ONNX": {
+   "word_accuracy": 0.944765612855948,
+   "ambiguous_accuracy": 0.9345009133875232,
+   "sentence_accuracy": 0.4485,
+   "words": 270194,
+   "ambiguous_words": 222797,
+   "flagged_share": 0.10988030822298052,
+   "errors_flagged": 0.7595148753685339,
+   "confident_accuracy": 0.9831286119684322,
+   "words_per_second": 13748.061637322166,
+   "top_errors": [
+    [
+     "sáu",
+     "sau",
+     122
+    ],
+    [
+     "thanh",
+     "thành",
+     101
+    ],
+    [
+     "hải",
+     "hai",
+     90
+    ],
+    [
+     "bà",
+     "ba",
+     84
+    ],
+    [
+     "sư",
+     "sự",
+     83
+    ],
+    [
+     "chiếu",
+     "chiều",
+     70
+    ],
+    [
+     "cổ",
+     "có",
+     60
+    ],
+    [
+     "xắp",
+     "xấp",
+     60
+    ],
+    [
+     "cô",
+     "có",
+     57
+    ],
+    [
+     "nhưng",
+     "những",
+     53
+    ],
+    [
+     "la",
+     "là",
+     52
+    ],
+    [
+     "tự",
+     "từ",
+     51
+    ]
+   ]
+  },
+  "BiLSTM, ONNX int8": {
+   "word_accuracy": 0.9447397055449047,
+   "ambiguous_accuracy": 0.9344694946520824,
+   "sentence_accuracy": 0.4483,
+   "words": 270194,
+   "ambiguous_words": 222797,
+   "flagged_share": 0.10981368942315521,
+   "errors_flagged": 0.7599624941397093,
+   "confident_accuracy": 0.9831560742727545,
+   "words_per_second": 21794.95264753708,
+   "top_errors": [
+    [
+     "sáu",
+     "sau",
+     124
+    ],
+    [
+     "thanh",
+     "thành",
+     101
+    ],
+    [
+     "hải",
+     "hai",
+     93
+    ],
+    [
+     "bà",
+     "ba",
+     86
+    ],
+    [
+     "sư",
+     "sự",
+     85
+    ],
+    [
+     "chiếu",
+     "chiều",
+     70
+    ],
+    [
+     "xắp",
+     "xấp",
+     60
+    ],
+    [
+     "cổ",
+     "có",
+     59
+    ],
+    [
+     "cô",
+     "có",
+     57
+    ],
+    [
+     "la",
+     "là",
+     52
+    ],
+    [
+     "nam",
+     "năm",
+     52
+    ],
+    [
+     "tự",
+     "từ",
+     51
+    ]
+   ]
+  },
+  "BiLSTM int8 + bigram (shipped)": {
+   "word_accuracy": 0.9564461090919858,
+   "ambiguous_accuracy": 0.9486662746805388,
+   "sentence_accuracy": 0.5247,
+   "words": 270194,
+   "ambiguous_words": 222797,
+   "flagged_share": 0.03914964803067426,
+   "errors_flagged": 0.446974847042828,
+   "confident_accuracy": 0.970893275342924,
+   "words_per_second": 1333.1280047998575,
+   "top_errors": [
+    [
+     "bà",
+     "ba",
+     104
+    ],
+    [
+     "sư",
+     "sự",
+     97
+    ],
+    [
+     "sáu",
+     "sau",
+     83
+    ],
+    [
+     "thanh",
+     "thành",
+     80
+    ],
+    [
+     "hải",
+     "hai",
+     75
+    ],
+    [
+     "nam",
+     "năm",
+     60
+    ],
+    [
+     "xắp",
+     "xấp",
+     60
+    ],
+    [
+     "cổ",
+     "có",
+     59
+    ],
+    [
+     "la",
+     "là",
+     58
+    ],
+    [
+     "cô",
+     "có",
+     55
+    ],
+    [
+     "tự",
+     "từ",
+     54
+    ],
+    [
+     "sau",
+     "sáu",
+     50
+    ]
+   ]
+  }
+ },
+ "teencode": {
+  "off": {
+   "word_accuracy": 0.4897260273972603,
+   "sentence_accuracy": 0.0,
+   "words": 292
+  },
+  "on": {
+   "word_accuracy": 0.8801369863013698,
+   "sentence_accuracy": 0.44680851063829785,
+   "words": 292
+  },
+  "messages": 47,
+  "test-news": {
+   "words": 61821,
+   "rewritten": 5,
+   "most_common": [
+    [
+     "sv",
+     5
+    ]
+   ]
+  },
+  "test-everyday": {
+   "words": 3843,
+   "rewritten": 0,
+   "most_common": []
+  },
+  "test-wiki": {
+   "words": 270194,
+   "rewritten": 221,
+   "most_common": [
+    [
+     "k",
+     62
+    ],
+    [
+     "j",
+     59
+    ],
+    [
+     "r",
+     29
+    ],
+    [
+     "ji",
+     18
+    ],
+    [
+     "ko",
+     10
+    ],
+    [
+     "dt",
+     8
+    ],
+    [
+     "z",
+     6
+    ],
+    [
+     "ak",
+     5
+    ]
+   ]
+  }
+ }
+}

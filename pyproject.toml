@@ -1,0 +1,54 @@
+[project]
+name = "themdau"
+version = "1.0.0"
+description = "Restores Vietnamese diacritics, teencode included: a PyTorch BiLSTM served with ONNX Runtime"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Cao Sơn Tùng Dương" }]
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn[standard]>=0.38",
+    "onnxruntime>=1.22",
+    "numpy>=2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "httpx>=0.28",
+    "ruff>=0.14",
+    "mypy>=1.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/themdau"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PTH", "C4", "NPY"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # Vietnamese letters look like other letters on purpose
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"train/**" = ["S101", "T201"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime", "onnxruntime.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

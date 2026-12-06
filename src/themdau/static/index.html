@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ThêmDấu: gõ không dấu, đọc có dấu</title>
+    <meta name="description" content="Restores Vietnamese diacritics with a small neural network, and shows where it was unsure." />
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">Th<span class="mark">ê</span>mD<span class="mark">ấ</span>u</a>
+      <a class="quiet-link" href="https://github.com/Avenger6406/themdau">Mã nguồn</a>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <h1>G<span class="mark">õ</span> kh<span class="mark">ô</span>ng d<span class="mark">ấ</span>u, <span class="nowrap">đ<span class="mark">ọ</span>c c<span class="mark">ó</span> d<span class="mark">ấ</span>u.</span></h1>
+        <p class="lead" lang="en">
+          Type Vietnamese without diacritics, teencode included. A small neural network puts the marks back,
+          writes what it added in red, and underlines the words it was unsure about.
+        </p>
+      </section>
+
+      <section class="work" aria-label="Thêm dấu">
+        <div class="input-head">
+          <label class="label" for="input">Văn bản không dấu</label>
+          <label class="toggle"><input type="checkbox" id="teencode" checked /> Sửa teencode</label>
+        </div>
+        <textarea id="input" rows="4" maxlength="5000" spellcheck="false" autocomplete="off"
+          placeholder="Hom nay troi dep qua, minh di dao nhe"></textarea>
+        <div class="examples">
+          <span class="hint">Thử:</span>
+          <button type="button" class="chip" data-example="Toi nam o nha ca nam nay">Toi nam o nha ca nam nay</button>
+          <button type="button" class="chip" data-example="Hom nay troi dep qua, minh di dao nhe">Hom nay troi dep qua…</button>
+          <button type="button" class="chip" data-example="Chung toi dang tuyen thuc tap sinh AI">Chung toi dang tuyen…</button>
+          <button type="button" class="chip" data-example="hnay mk ko di hc dc, o nha thui">hnay mk ko di hc dc…</button>
+        </div>
+
+        <div class="output-head">
+          <span class="label">Có dấu</span>
+          <button type="button" id="copy" class="text-button" disabled>Chép</button>
+        </div>
+        <div id="output" class="output" aria-live="polite"><span class="placeholder">Kết quả hiện ở đây khi bạn gõ.</span></div>
+        <p id="status" class="status" role="status"></p>
+        <p class="legend">
+          <span class="mark">Chữ đỏ</span> là phần mô hình viết thêm: dấu, hoặc cả chữ khi bạn gõ tắt (bấm vào để xem bạn đã gõ gì).
+          <span class="unsure-sample">Gạch chân</span> là chỗ nó phân vân: bấm vào để chọn cách đọc khác.
+        </p>
+      </section>
+
+      <section class="about" aria-labelledby="about-head">
+        <h2 id="about-head">Mô hình làm gì</h2>
+        <p>
+          Bỏ dấu thì dễ, thêm dấu thì khó: “ma” có thể là ma, má, mà, mả, mã hay mạ, và chỉ ngữ cảnh mới cho biết.
+          Một mạng BiLSTM 4,8 triệu tham số đọc cả câu theo hai chiều rồi chấm điểm từng dạng có thật của mỗi âm tiết;
+          một mô hình bigram đếm từ cùng dữ liệu góp thêm ý kiến về cặp chữ đứng cạnh nhau, và hai bên được cộng lại.
+          Mô hình học từ 29 triệu âm tiết Wikipedia tiếng Việt và hơn 4.500 câu nói thường ngày của Common Voice, rồi
+          được kiểm tra trên những câu nó chưa từng thấy.
+        </p>
+        <p>
+          Teencode như “ko”, “dc”, “mk”, “ntn”, hay chữ kéo dài như “nhaaa”, được viết lại thành chữ chuẩn trước, rồi mô hình
+          mới chọn dấu. Muốn giữ nguyên những chữ đó thì tắt “Sửa teencode”.
+        </p>
+        <table id="results">
+          <caption>Tỉ lệ từ đúng trên câu mô hình chưa từng thấy</caption>
+          <thead>
+            <tr><th scope="col">Cách làm</th><th scope="col" class="num">Tin tức</th><th scope="col" class="num">Câu thường ngày</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Chọn dạng hay gặp nhất</th><td class="num" data-metric="test-news:Most frequent form:word_accuracy">…</td><td class="num" data-metric="test-everyday:Most frequent form:word_accuracy">…</td></tr>
+            <tr><th scope="row">Mô hình bigram + Viterbi</th><td class="num" data-metric="test-news:Bigram + Viterbi:word_accuracy">…</td><td class="num" data-metric="test-everyday:Bigram + Viterbi:word_accuracy">…</td></tr>
+            <tr><th scope="row">Mạng BiLSTM một mình</th><td class="num" data-metric="test-news:BiLSTM, ONNX int8:word_accuracy">…</td><td class="num" data-metric="test-everyday:BiLSTM, ONNX int8:word_accuracy">…</td></tr>
+            <tr class="ours"><th scope="row">ThêmDấu: BiLSTM + bigram</th><td class="num" data-metric="test-news:BiLSTM int8 + bigram (shipped):word_accuracy">…</td><td class="num" data-metric="test-everyday:BiLSTM int8 + bigram (shipped):word_accuracy">…</td></tr>
+          </tbody>
+        </table>
+        <p class="small">
+          Tin tức: 3.323 câu của UD Vietnamese-VTB. Câu thường ngày: 500 câu Common Voice giữ riêng để kiểm tra.
+          Với <span data-teencode="messages">…</span> tin nhắn teencode tự viết, bật “Sửa teencode” nâng tỉ lệ từ đúng từ
+          <span data-teencode="word_accuracy_off">…</span> lên <span data-teencode="word_accuracy_on">…</span>.
+        </p>
+        <p class="small">
+          Chạy bằng ONNX Runtime trên một lõi CPU, mô hình nặng <span data-size>…</span>. Văn bản bạn gõ không được lưu lại.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Làm bởi Cao Sơn Tùng Dương.</span>
+      <span>Dữ liệu: Wikipedia tiếng Việt (CC BY-SA), Common Voice (CC0), UD Vietnamese-VTB (CC BY-SA 4.0).</span>
+    </footer>
+
+    <div id="popover" class="popover" role="dialog" aria-label="Cách đọc khác" hidden></div>
+  </body>
+</html>

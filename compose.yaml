@@ -1,0 +1,11 @@
+# docker compose up --build  ->  http://localhost:8001
+services:
+  themdau:
+    build: .
+    image: themdau:local
+    ports:
+      - "127.0.0.1:8001:8000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  serve:
+    name: Serving code (lint, types, tests, shipped model quality)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests train
+      - run: uv run ruff format --check src tests train
+      - run: uv run mypy
+      - name: Tests, including the shipped model on everyday sentences (fails below 93 % of words right)
+        run: uv run pytest
+
+  training:
+    name: Training and export code (CPU PyTorch, toy corpus)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install CPU PyTorch and the export tools
+        run: |
+          uv venv .venv-train --python 3.13
+          # uv gives --extra-index-url priority: torch comes from the CPU index, the rest from PyPI.
+          uv pip install --python .venv-train -r requirements-train.txt \
+            --extra-index-url https://download.pytorch.org/whl/cpu
+          uv pip install --python .venv-train -e .
+      - run: .venv-train/bin/python -m pytest train/test_training.py
+
+  image:
+    name: Container image (build, smoke test, scan, SBOM)
+    needs: [serve]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write # Trivy results go to the Security tab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag themdau:ci .
+      - name: Smoke test (read-only, non-root, answers correctly)
+        run: |
+          docker run --detach --name themdau --publish 8000:8000 --read-only --cap-drop ALL \
+            --security-opt no-new-privileges themdau:ci
+          for _ in $(seq 1 30); do curl --fail --silent localhost:8000/readyz && break; sleep 1; done
+          curl --fail --silent -X POST localhost:8000/api/restore -H 'Content-Type: application/json' \
+            -d '{"text": "Toi yeu Viet Nam"}' | grep --quiet 'Tôi yêu Việt Nam'
+          test "$(docker exec themdau id -u)" = "10001"
+          docker image ls themdau:ci
+      - name: Vulnerability report
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: themdau:ci
+          format: sarif
+          output: trivy.sarif
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        if: always()
+        with:
+          sarif_file: trivy.sarif
+          category: trivy-image
+      - name: Vulnerability gate (fixable HIGH or CRITICAL fails the build)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: themdau:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-setup-trivy: true
+      - name: Software bill of materials
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: themdau:ci
+          format: spdx-json
+          artifact-name: themdau-sbom.spdx.json

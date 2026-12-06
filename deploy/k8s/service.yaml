@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: themdau
+  labels: { app.kubernetes.io/name: themdau }
+spec:
+  selector: { app.kubernetes.io/name: themdau }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+# Add pods when average CPU passes 70 % of the request; inference is CPU-bound and stateless.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: themdau
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: themdau }
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
+---
+# Keep at least one pod serving during node maintenance.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: themdau
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: themdau }
+---
+# Only the ingress controller may reach the pods; the pods need no outbound traffic at all.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: themdau
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: themdau }
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: ingress-nginx }
+      ports:
+        - { port: 8000 }
+  egress: []

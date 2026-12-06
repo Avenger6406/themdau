@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: themdau
+  labels: { app.kubernetes.io/name: themdau }
+spec:
+  # Stateless: every replica holds the same read-only model, so it scales sideways freely.
+  replicas: 2
+  selector:
+    matchLabels: { app.kubernetes.io/name: themdau }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: themdau }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: themdau
+          image: ghcr.io/avenger6406/themdau:latest
+          ports:
+            - { name: http, containerPort: 8000 }
+          env:
+            - { name: THEMDAU_THREADS, value: "1" } # one inference thread per pod; scale with pods
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 250m, memory: 160Mi }
+            limits: { cpu: "1", memory: 320Mi }
